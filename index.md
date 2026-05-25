@@ -1,35 +1,36 @@
 ---
 layout: default
-title: Steve ZMT's PGP keys
+title: Steve ZMT 的 PGP 公钥
+description: 本页面包含 Steve ZMT 所使用的 PGP 公钥及其当前状态信息。
 ---
 
-# Steve ZMT's PGP keys
+# Steve ZMT 的 PGP 公钥
 
-**English (US)** | <a href="javascript:translate.changeLanguage('chinese_simplified');" class="mdui-ripple">简体中文</a>
+<a href="javascript:translate.changeLanguage('english');" class="mdui-ripple">English (US)</a> | **简体中文**
 
-This page contains information about PGP keys used by Steve ZMT and their current status.
+本页面包含 Steve ZMT 所使用的 PGP 公钥及其当前状态信息。
 
-Following industry best practices, the OpenPGP public keys are also published on keyservers. However, please regularly check this page (https://si1vr.github.io/key) for the most up-to-date information, as keys may be revoked or withdrawn when necessary.
+遵循行业最佳实践，OpenPGP 公钥也已发布在密钥服务器上。但请定期查看本页面（https://si1vr.github.io/key）以获取最新信息，因为密钥可能会在必要时被吊销或撤销。
 
 > 
-> **<span style="color: lightblue;">Last updated at 2025-06-23.</span>**
-> **<span style="color: green;">After 2025-06-23, at least 1 user identifier in `3745872A953198FE` was added, please update your keyring.</span>**
+> **<span style="color: lightblue;">最后更新于 2026-05-26。</span>**
+> **<span style="color: green;">2025-06-23 之后，`3745872A953198FE` 中至少添加了 1 个用户标识，请更新您的密钥环。</span>**
 
 >
-> **<span style="color: red;">The key c6fe ba3f 7d12 b3a3 has been revoked. Please DO NOT USE IT ANYMORE.</span>**
-> If you need to verify this revocation, you can contact me through my Telegram account: <https://t.me/stevezmtstudios> for confirmation.
+> **<span style="color: red;">密钥 c6fe ba3f 7d12 b3a3 已被吊销。请勿再使用此密钥。</span>**
+> 如果您需要验证此吊销信息，可通过我的 Telegram 账号联系我：<https://t.me/stevezmtstudios> 进行确认。
 
-## Dashboard
+## 概览
 
-|Key list|Summary(ID)|Status|
+|密钥列表|摘要(ID)|状态|
 |----|----|----|
-|[Main](#public-key-info-main)|3745 872A 9531 98FE|🟢Active, **Updated**|
-|[Main (Revoked)](#public-key-info-main-Revoked)|<span style="text-decoration: line-through;">c6fe ba3f 7d12 b3a3</span>|🔴**<span style="color: red;">Revoked</span>**|
-|[Git Action](#public-key-info-git-action)|98fa 1900 a35b f9bb|🟡Inactive|
-| \- | \- |❔Unknown|
+|[主密钥](#public-key-info-main)|3745 872A 9531 98FE|🟢有效，**已更新**|
+|[主密钥（已吊销）](#public-key-info-main-Revoked)|<span style="text-decoration: line-through;">c6fe ba3f 7d12 b3a3</span>|🔴**<span style="color: red;">已吊销</span>**|
+|[Git Action](#public-key-info-git-action)|98fa 1900 a35b f9bb|🟡不活跃|
+| \- | \- |❔未知|
 
 <iframe id="encryptFrame" src="tools/encrypt_tool.html" width="100%" height="200px" style="color: inherit; min-height: 352px; max-height: 1500px; min-width: 100%; max-width: 100%; resize: both; overflow: auto; background:#e0e0e0;" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
-<button class="mdui-btn mdui-btn-raised mdui-color-theme-accent mdui-ripple" onclick="window.open('tools/encrypt_tool.html', '_blank');"><i class="mdui-icon material-icons">&#xe89e;</i> Open In New Tab</button>
+<button class="mdui-btn mdui-btn-raised mdui-color-theme-accent mdui-ripple" onclick="window.open('tools/encrypt_tool.html', '_blank');"><i class="mdui-icon material-icons">&#xe89e;</i> 在新标签页中打开</button>
 
 <script>
 window.addEventListener('message', function(event) {
@@ -45,116 +46,19 @@ window.addEventListener('message', function(event) {
     } 
 });
 
-// 监听系统深色模式变化，并通知iframe
+// 监听系统深色模式变化，并通知 iframe
 
 </script>
-
-<div class="mdui-card mdui-p-a-2 mdui-m-y-2">
-  <div class="mdui-typo-headline">Verify Fingerprint</div>
-  
-  <div class="mdui-row mdui-valign">
-      <div class="mdui-col-xs-10">
-          <div class="mdui-textfield">
-            <label class="mdui-textfield-label">Enter fingerprint</label>
-            <input class="mdui-textfield-input" type="text" id="fingerprint-input" autocomplete="off" style="font-family: 'Roboto Mono', monospace; letter-spacing: 1px;" />
-            <!-- <div class="mdui-textfield-helper">Auto-formatted (4 characters per group)</div> -->
-          </div>
-      </div>
-      <div class="mdui-col-xs-2">
-          <button class="mdui-btn mdui-btn-icon mdui-ripple" id="paste-btn" mdui-tooltip="{content: 'Paste from clipboard'}">
-              <i class="mdui-icon material-icons">content_paste</i>
-          </button>
-      </div>
-  </div>
-
-  <div id="fingerprint-result" class="mdui-m-t-2" style="min-height: 24px; font-weight: bold;"></div>
-</div>
-
-<script>
-(function() {
-    const fingerprintInput = document.getElementById('fingerprint-input');
-    const resultDiv = document.getElementById('fingerprint-result');
-    const pasteBtn = document.getElementById('paste-btn');
-    
-    const FULL_FINGERPRINT = "C96BE2F8EDE82CF7214F62593745872A953198FE";
-    const KEY_ID = FULL_FINGERPRINT.substring(FULL_FINGERPRINT.length - 16);
-    const REVOKED_KEY_ID = "C6FEBA3F7D12B3A3";
-
-    function formatAndValidate(value) {
-        let rawValue = value.replace(/[^a-fA-F0-9]/g, '').toUpperCase();
-        let formattedValue = rawValue.replace(/(.{4})/g, '$1 ').trim();
-        
-        if (fingerprintInput.value !== formattedValue) {
-             fingerprintInput.value = formattedValue;
-             if (typeof mdui !== 'undefined') mdui.updateTextFields();
-        }
-
-        if (rawValue === FULL_FINGERPRINT) {
-            resultDiv.innerHTML = '<span class="mdui-text-color-green"><i class="mdui-icon material-icons">check_circle</i> Yes, this is my key. <a href="javascript:void(0)" onclick="copyPublicKey()" style="cursor:pointer; text-decoration:underline;">[Copy Full Public Key]</a></span>';
-        } else if (rawValue === KEY_ID) {
-            resultDiv.innerHTML = '<span class="mdui-text-color-orange"><i class="mdui-icon material-icons">warning</i> This looks like my key ID, but for security, please verify with the full fingerprint.</span>';
-        } else if (rawValue.endsWith(REVOKED_KEY_ID)) {
-             resultDiv.innerHTML = '<span class="mdui-text-color-red"><i class="mdui-icon material-icons">block</i> <b>I Used to use this key, but it has been REVOKED. DO NOT USE IT ANYMORE.</b></span>';
-        } else if (rawValue.length === FULL_FINGERPRINT.length) {
-            resultDiv.innerHTML = '<span class="mdui-text-color-red"><i class="mdui-icon material-icons">error</i> This is NOT my key!</span>';
-        } else {
-            resultDiv.innerHTML = '';
-        }
-    }
-
-    fingerprintInput.addEventListener('input', function(e) {
-        formatAndValidate(e.target.value);
-    });
-
-    pasteBtn.addEventListener('click', function() {
-        navigator.clipboard.readText().then(text => {
-            formatAndValidate(text);
-        }).catch(err => {
-            console.error('Failed to read clipboard', err);
-            if (typeof mdui !== 'undefined') {
-                mdui.snackbar({message: 'Failed to read clipboard. Please paste manually.', position: 'top'});
-            }
-        });
-    });
-
-    window.copyPublicKey = function() {
-        fetch('public.txt')
-            .then(response => {
-                if (!response.ok) throw new Error('Network response was not ok');
-                return response.text();
-            })
-            .then(text => {
-                navigator.clipboard.writeText(text).then(() => {
-                    if (typeof mdui !== 'undefined') {
-                        mdui.snackbar({message: 'Public key copied to clipboard', position: 'top'});
-                    } else {
-                        alert('Public key copied to clipboard');
-                    }
-                });
-            })
-            .catch(err => {
-                console.error('Failed to load public key', err);
-                if (typeof mdui !== 'undefined') {
-                    mdui.snackbar({message: 'Failed to fetch public key file', position: 'top'});
-                } else {
-                    alert('Failed to fetch public key file');
-                }
-            });
-    };
-})();
-</script>
-
-
 
 
 ---
 
-<h2 id="public-key-info-main">Public Key Info (Main)</h2>
-Updated at 2025-05-08
+<h2 id="public-key-info-main">公钥信息（主密钥）</h2>
+更新于 2025-05-08
 
-#### User Info
+#### 用户信息
 
-|Name|Email|  
+|名称|邮箱|  
 |----|----|
 |**Steve ZMT**|**me@stevezmt.top**|
 |Steve ZMT|admin@stevezmt.top|
@@ -164,32 +68,32 @@ Updated at 2025-05-08
 |Steve ZMT|zzhzcuid@outlook.com|
 |stevezmtstudios|98326195+SteveZMTstudios@users.noreply.github.com|
 
-#### Summary Information (ID)
+#### 摘要信息（ID）
 ```
 3745872A953198FE
 ```
 
 
-#### Public Key Fingerprint
+#### 公钥指纹
 
 ```
 C96BE2F8EDE82CF7214F62593745872A953198FE
 ```
 
-#### Key Info
+#### 密钥信息
 
-|Usage|Method|Status|Expired Date|
+|用途|算法|状态|过期日期|
 |-----|-----|-----|-----|
-|**SC**|rsa4096|✅Active|none|
-|E|rsa4096|🟢Active|2038-08-03|
-|A|rsa3072|🟢Active|2038-08-03|
+|**SC**|rsa4096|✅有效|无|
+|E|rsa4096|🟢有效|2038-08-03|
+|A|rsa3072|🟢有效|2038-08-03|
 
 
-#### Public Keys
+#### 公钥数据
 
 <details markdown="1">
 
-<summary>Full Public Keys Data</summary>
+<summary>完整公钥数据</summary>
 
 
 ```
@@ -716,87 +620,87 @@ xTr6RGXrvoDawBhz/uQpLUaiGjdMrMgEP+HWCpdyVIRYHkgmiA==
 </details>
 
 
-[keys on key.stevezmt.top](public.gpg)
-[keys on Github.com](https://github.com/stevezmtstudios.gpg)<br>
-[keys on keyserver.ubuntu.com](https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3745872A953198FE)<br>
-[keys on keys.openpgp.org](https://keys.openpgp.org/vks/v1/by-fingerprint/C96BE2F8EDE82CF7214F62593745872A953198FE)
+[key.stevezmt.top 上的密钥](public.txt)  <br>
+[Github.com 上的密钥](https://github.com/stevezmtstudios.gpg)<br>
+[keyserver.ubuntu.com 上的密钥](https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3745872A953198FE)<br>
+[keys.openpgp.org 上的密钥](https://keys.openpgp.org/vks/v1/by-fingerprint/C96BE2F8EDE82CF7214F62593745872A953198FE)
 
 
 
 ---
 
 
-<h2 id="public-key-info-main-Revoked">Public Key Info (Main, 🔴Revoked)</h2>
+<h2 id="public-key-info-main-Revoked">公钥信息（主密钥，🔴已吊销）</h2>
 
-> [!CAUTION] The key c6fe ba3f 7d12 b3a3 has been revoked. Please DO NOT USE IT ANYMORE.
+> [!CAUTION] 密钥 c6fe ba3f 7d12 b3a3 已被吊销。请勿再使用此密钥。
 
-#### User Info
+#### 用户信息
 **Steve ZMT** <zzhzcuid@outlook.com\>
 
-...... 3 more
+...... 另外 3 个
 
-#### Summary Information (ID)
+#### 摘要信息（ID）
 ```
 c6feba3f7d12b3a3
 ```
 
 
-#### Public Key Fingerprint
+#### 公钥指纹
 
 ```
 708396affbfbc317b8c51a9ec6feba3f7d12b3a3
 ```
 
-#### Key Info
+#### 密钥信息
 
-|Usage|Method|Status|Expired Date|
+|用途|算法|状态|过期日期|
 |-----|-----|-----|-----|
-|**C**|rsa4096|❌Revoked|none|
-|SE|rsa4096|🔴Revoked|2038-08-03|
-|S|rsa3072|🔴Revoked|2038-08-03|
-|A|rsa3072|🔴Revoked|2038-08-03|
+|**C**|rsa4096|❌已吊销|无|
+|SE|rsa4096|🔴已吊销|2038-08-03|
+|S|rsa3072|🔴已吊销|2038-08-03|
+|A|rsa3072|🔴已吊销|2038-08-03|
 
-#### Public Keys
-This key is revoked. Please do not use it anymore, and I cannot decrypt these messages.
-If you still kept this key, please remove it from your keyring.
+#### 公钥
+此密钥已被吊销。请勿再使用此密钥，我也无法解密这些消息。
+如果您仍保留此密钥，请将其从密钥环中移除。
 
 ---
 
-<h2 id="public-key-info-git-action">Public Key Info (Git Action)</h2>
+<h2 id="public-key-info-git-action">公钥信息（Git Action）</h2>
 
 > [!NOTE]
-> This key was inactive. After expired date, this key will be disused.
-> DO NOT USE IT TO ENCRYPT ANY MESSAGE ALTHOUGH IT IS STILL VALID.
+> 此密钥不活跃。过期后该密钥将被废弃。
+> 尽管此密钥仍然有效，但请勿使用它加密任何消息。
 
 
-#### User Info
+#### 用户信息
 **SteveZMTstudios** <98326195+SteveZMTstudios@users.noreply.github.com\>
 
 
-#### Summary Information (ID)
+#### 摘要信息（ID）
 ```
 98fa1900a35bf9bb
 ```
 
-#### Public Key Fingerprint
+#### 公钥指纹
 ```
 7166561356c0565e03303c6c98fa1900a35bf9bb
 ```
 
 
-#### Key Info
+#### 密钥信息
 
-|Usage|Method|Status|Expired Date|
+|用途|算法|状态|过期日期|
 |-----|-----|-----|-----|
-|**C**|rsa3072|✅Normal|none|
-|SE|rsa3072|🟢Normal|2038-08-09|
-|S|rsa3072|🟢Normal|2038-08-09|
-|A|rsa3072|🟢Normal|2038-08-09|
-|E|rsa3072|🟢Normal|2038-08-09|
+|**C**|rsa3072|✅正常|无|
+|SE|rsa3072|🟢正常|2038-08-09|
+|S|rsa3072|🟢正常|2038-08-09|
+|A|rsa3072|🟢正常|2038-08-09|
+|E|rsa3072|🟢正常|2038-08-09|
 
-#### Public Keys
+#### 公钥
 
-DO NOT USE IT TO ENCRYPT ANY MESSAGE ALTHOUGH IT IS STILL VALID.
+尽管此密钥仍然有效，但请勿使用它加密任何消息。
 
 
 [keys on keyserver.ubuntu.com](https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x98fa1900a35bf9bb)

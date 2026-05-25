@@ -1,9 +1,20 @@
+remote_theme: SteveZMTstudios/jekyll-mdui-theme
+plugins:
+  - jekyll-remote-theme
+
 title: Steve ZMT's PGP keys
 description: PGP keys used by Steve ZMT
 theme: null
+url: "https://keys.stevezmt.top"
+baseurl: "/"
+show_downloads: false
+icon_path: "favicon.png"
 markdown: kramdown
 permalink: pretty
 beian: "浙ICP备2025213066号"
+
+github:
+  is_project_page: false
 
 kramdown:
   input: GFM
